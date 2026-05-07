@@ -41,9 +41,10 @@ public class Card {
                 case "k", "q","j" -> {
                     return 10;
                 }
-
+                default -> {
+                    return Integer.parseInt(getValue());
+                }
             }
-            return -1;
         // determine point value and return it
         // A = 11
         // K, Q, J = 10
