@@ -11,26 +11,19 @@ public class Main {
         System.out.print("How many players are there? ");
         int numberOfPlayers = input.nextInt();
         input.nextLine();
-        for (int i = 0; i < numberOfPlayers; i++) {
-            System.out.print("Enter player " + (i + 1) + " name: ");
-            String name = input.nextLine();
-            players.add(new Player(name));
-        }
+        getPlayerName(numberOfPlayers);
         Deck deck = new Deck();
         deck.shuffle();
         // deal 2 cards
-        for (Player player:players) {
-            for (int i = 0; i < 2; i++) {
-                // get a card from the deck
-                Card card = deck.deal();
-                // deal that card to the hand
-                player.getHand().deal(card);
-            }
-        }
+        dealCards(deck);
 
-        for (Player player:players) {
-            System.out.println("Hand of " + player.getName() + " is worth " + player.getHand().getValue());
-        }
+        displayValueOfHand();
+        showWinner();
+
+
+    }
+
+    private static void showWinner() {
         int bestScore = 0;
         String winner = "";
         for (Player player:players) {
@@ -40,8 +33,39 @@ public class Main {
                 winner = player.getName();
             }
         }
-        System.out.println(winner + " wins!");
+        if (!winner.isEmpty()) {
+            System.out.println("\n" + winner + " wins with " + bestScore + " points!");
+        } else {
+            System.out.println("\nEveryone busted!");
+        }
+    }
 
+    private static void displayValueOfHand() {
+        for (Player player:players) {
+            System.out.println("\n" + player.getName() + "'s hand:");
 
+            player.getHand().showHand();
+
+            System.out.println("Value: " + player.getHand().getValue());
+        }
+    }
+
+    private static void dealCards(Deck deck) {
+        for (Player player:players) {
+            for (int i = 0; i < 2; i++) {
+                // get a card from the deck
+                Card card = deck.deal();
+                // deal that card to the hand
+                player.getHand().deal(card);
+            }
+        }
+    }
+
+    private static void getPlayerName(int numberOfPlayers) {
+        for (int i = 0; i < numberOfPlayers; i++) {
+            System.out.print("Enter player " + (i + 1) + " name: ");
+            String name = input.nextLine();
+            players.add(new Player(name));
+        }
     }
 }
