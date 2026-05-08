@@ -1,44 +1,43 @@
 package com.pluralsight;
 
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Main {
     static Scanner input = new Scanner(System.in);
-
+    static ArrayList<Player> players = new ArrayList<>();
     public static void main(String[] args) {
 
         System.out.print("How many players are there? ");
         int numberOfPlayers = input.nextInt();
         input.nextLine();
-        String[] playerNames = new String[numberOfPlayers];
-        Hand[] hands = new Hand[numberOfPlayers];
         for (int i = 0; i < numberOfPlayers; i++) {
             System.out.print("Enter player " + (i + 1) + " name: ");
-            playerNames[i] = input.nextLine();
-            hands[i] = new Hand();
-
+            String name = input.nextLine();
+            players.add(new Player(name));
         }
         Deck deck = new Deck();
         deck.shuffle();
         // deal 2 cards
-        for (int i = 0; i < numberOfPlayers; i++) {
-            for (int j = 0; j < 2; j++) {
+        for (Player player:players) {
+            for (int i = 0; i < 2; i++) {
                 // get a card from the deck
                 Card card = deck.deal();
                 // deal that card to the hand
-                hands[i].deal(card);
+                player.getHand().deal(card);
             }
         }
-        for (int i = 0; i < numberOfPlayers; i++) {
-            System.out.println("Hand of " + playerNames[i] + " is worth " + hands[i].getValue());
+
+        for (Player player:players) {
+            System.out.println("Hand of " + player.getName() + " is worth " + player.getHand().getValue());
         }
         int bestScore = 0;
         String winner = "";
-        for (int i = 0; i < numberOfPlayers; i++) {
-            int score = hands[i].getValue();
+        for (Player player:players) {
+            int score = player.getHand().getValue();
             if (score <= 21 && score > bestScore) {
                 bestScore = score;
-                winner = playerNames[i];
+                winner = player.getName();
             }
         }
         System.out.println(winner + " wins!");
