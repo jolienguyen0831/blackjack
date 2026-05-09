@@ -6,6 +6,7 @@ import java.util.Scanner;
 public class Main {
     static Scanner input = new Scanner(System.in);
     static ArrayList<Player> players = new ArrayList<>();
+
     public static void main(String[] args) {
 
         System.out.print("How many players are there? ");
@@ -14,10 +15,11 @@ public class Main {
         getPlayerName(numberOfPlayers);
         Deck deck = new Deck();
         deck.shuffle();
+
         // deal 2 cards
         dealCards(deck);
 
-        displayValueOfHand();
+        displayValueOfHand(deck);
         showWinner();
 
 
@@ -26,27 +28,51 @@ public class Main {
     private static void showWinner() {
         int bestScore = 0;
         String winner = "";
-        for (Player player:players) {
+        for (Player player : players) {
             int score = player.getHand().getValue();
             if (score <= 21 && score > bestScore) {
                 bestScore = score;
                 winner = player.getName();
             }
         }
+
         if (!winner.isEmpty()) {
-            System.out.println("\n" + winner + " wins with " + bestScore + " points!");
+            System.out.println(winner + " wins with "
+                    + bestScore + " points!");
         } else {
-            System.out.println("\nEveryone busted!");
+            System.out.println("Everyone busted!");
         }
     }
 
-    private static void displayValueOfHand() {
-        for (Player player:players) {
-            System.out.println("\n" + player.getName() + "'s hand:");
+    private static void displayValueOfHand(Deck deck) {
+        for (Player player : players) {
 
-            player.getHand().showHand();
+            System.out.println("\n"+player.getName() + "'s Turn");
+            boolean playing = true;
 
-            System.out.println("Value: " + player.getHand().getValue());
+            while (playing) {
+                System.out.println(player.getName()+" has ");
+                player.getHand().showHand();
+                int value = player.getHand().getValue();
+                System.out.println("Total value is: "+ value);
+                if (value > 21) {
+                    System.out.println(player.getName() + " busted!");
+                    break;
+                }
+
+                System.out.print("Hit or Stay? ");
+                String choice = input.nextLine();
+
+                if (choice.equalsIgnoreCase("hit")) {
+                    Card newCard = deck.deal();
+                    player.getHand().deal(newCard);
+                    System.out.println("You drew: " + newCard);
+                } else if (choice.equalsIgnoreCase("stay")) {
+                    playing = false;
+                    System.out.println(player.getName()
+                            + " stays at " + value);
+                }
+            }
         }
     }
 

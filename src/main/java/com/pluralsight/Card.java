@@ -34,17 +34,15 @@ public class Card {
     public int getPointValue() {
 
         switch (value.toLowerCase()) {
-
-            case "a":
+            case "a" -> {
                 return 11;
-
-            case "k":
-            case "q":
-            case "j":
+            }
+            case "k", "q", "j" -> {
                 return 10;
-
-            default:
+            }
+            default -> {
                 return Integer.parseInt(value);
+            }
         }
     }
 
